@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- maskable：主体内容收在中心 80% 安全区内 -->
+  <rect width="512" height="512" fill="#0b0c0e"/>
+  <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+    <path d="M256 108a148 148 0 1 1-104.7 43.3"
+          fill="none" stroke="#e79552" stroke-width="30" stroke-linecap="round"/>
+    <rect x="150" y="243" width="212" height="26" rx="13" fill="#f0f1f3"/>
+    <rect x="128" y="211" width="34" height="90" rx="16" fill="#e79552"/>
+    <rect x="350" y="211" width="34" height="90" rx="16" fill="#e79552"/>
+  </g>
+</svg>

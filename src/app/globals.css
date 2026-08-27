@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   循力 CycLift — design tokens
+   Restrained, dark-friendly. Four semantic hues:
+   brand (力量) · cycle (生理期) · cardio (有氧) · rest (恢复)
+--------------------------------------------------------------------------- */
+
+:root {
+  --bg: #fbfaf9;
+  --bg-soft: #f3f1ee;
+  --surface: #ffffff;
+  --surface-2: #f7f5f2;
+  --line: #e6e1db;
+  --line-strong: #d3ccc3;
+
+  --fg: #1a1917;
+  --fg-muted: #6f6a64;
+  --fg-subtle: #a09a92;
+
+  --brand: #b4602c;
+  --brand-hover: #9d5325;
+  --brand-fg: #ffffff;
+  --brand-soft: #f7e8db;
+  --brand-line: #e8cdb4;
+
+  --cycle: #b93a63;
+  --cycle-soft: #fae1e9;
+  --cycle-line: #f0c3d2;
+
+  --cardio: #1f7f6c;
+  --cardio-soft: #dcf0eb;
+  --cardio-line: #b7e0d6;
+
+  --rest: #4f60a8;
+  --rest-soft: #e4e8f8;
+  --rest-line: #c6cdee;
+
+  --danger: #b3261e;
+  --danger-soft: #fbe3e1;
+
+  --shadow-card: 0 1px 2px rgb(26 25 23 / 0.05), 0 1px 3px rgb(26 25 23 / 0.04);
+  --shadow-pop: 0 8px 30px rgb(26 25 23 / 0.12);
+}
+
+.dark {
+  --bg: #0b0c0e;
+  --bg-soft: #101216;
+  --surface: #15171b;
+  --surface-2: #1c1f24;
+  --line: #272b31;
+  --line-strong: #383d45;
+
+  --fg: #f0f1f3;
+  --fg-muted: #99a0aa;
+  --fg-subtle: #6b727c;
+
+  --brand: #e79552;
+  --brand-hover: #f0a468;
+  --brand-fg: #1b1206;
+  --brand-soft: #2b2016;
+  --brand-line: #453321;
+
+  --cycle: #ef7091;
+  --cycle-soft: #2e1b21;
+  --cycle-line: #4a2b34;
+
+  --cardio: #4bcdb0;
+  --cardio-soft: #122b26;
+  --cardio-line: #1e453d;
+
+  --rest: #8b9ae8;
+  --rest-soft: #1b1f33;
+  --rest-line: #2d3452;
+
+  --danger: #f0736a;
+  --danger-soft: #2e1917;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-pop: 0 8px 30px rgb(0 0 0 / 0.55);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+
+  --color-cycle: var(--cycle);
+  --color-cycle-soft: var(--cycle-soft);
+  --color-cycle-line: var(--cycle-line);
+
+  --color-cardio: var(--cardio);
+  --color-cardio-soft: var(--cardio-soft);
+  --color-cardio-line: var(--cardio-line);
+
+  --color-rest: var(--rest);
+  --color-rest-soft: var(--rest-soft);
+  --color-rest-line: var(--rest-line);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+
+  --radius-card: 16px;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background-color: var(--bg);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: none;
+  }
+
+  /* Numbers should line up in tables and stat tiles. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* prevents iOS zoom-on-focus */
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 999px;
+    border: 3px solid var(--bg);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+  .safe-top {
+    padding-top: max(env(safe-area-inset-top), 0px);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes cl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cl-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-rise {
+  animation: cl-rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-sheet {
+  animation: cl-sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade {
+  animation: cl-fade 0.2s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-sheet,
+  .animate-fade {
+    animation: none;
+  }
+}
