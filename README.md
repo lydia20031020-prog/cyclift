@@ -7,6 +7,16 @@
 - 在线使用：[GitHub Pages](https://lydia20031020-prog.github.io/cyclift/)
 - 独立站点：[www.cyclift.lydiaowo.com](https://www.cyclift.lydiaowo.com/)
 
+## 当前部署
+
+| 服务 | 地址 | 状态 |
+| --- | --- | --- |
+| 独立站点 | [www.cyclift.lydiaowo.com](https://www.cyclift.lydiaowo.com/) | 已上线，启用匿名统计 |
+| 使用统计后台 | [www.cyclift.lydiaowo.com/admin/](https://www.cyclift.lydiaowo.com/admin/) | 已上线，需要 Basic Auth |
+| GitHub Pages | [lydia20031020-prog.github.io/cyclift](https://lydia20031020-prog.github.io/cyclift/) | 已上线，不发送统计事件 |
+
+独立站点部署在腾讯云服务器 `43.143.208.73`（Windows Server 2022）上，由 Caddy 托管。统计 API 使用 Node.js 24 与 SQLite，作为 `CycLiftAnalytics` 开机任务运行；Caddy 负责 HTTPS、后台认证和 API 反向代理。GitHub Pages 由 `main` 分支的 GitHub Actions 自动检查并发布。
+
 ## 快速开始
 
 1. 第一次打开时，按引导填写周期信息；不需要周期功能时可以选择“暂不追踪”。
@@ -50,6 +60,13 @@
 ## 管理后台
 
 独立站点的使用统计后台位于 [www.cyclift.lydiaowo.com/admin/](https://www.cyclift.lydiaowo.com/admin/)，由服务器 Basic Auth 保护。后台支持 7/30/90 天范围、访问与功能趋势、页面/来源/设备分布、最近匿名会话和 CSV 导出。
+
+- 登录用户名：`cyclift-admin`
+- 登录密码：不保存在代码仓库中，使用部署时单独交付的密码
+- 服务器只保存由 Caddy 生成的 bcrypt 密码哈希
+- 未认证访问后台页面或后台 API 时返回 `401`
+
+后台当前记录以下匿名事件：页面访问、完成首次设置、记录训练、保存状态评估、生成智能排期以及导入/导出备份。事件接口采用固定字段白名单和事件 ID 去重，不接收任意业务数据。
 
 ## 安装到桌面
 
