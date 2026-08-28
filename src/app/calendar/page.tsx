@@ -47,7 +47,7 @@ import {
 import { QuickLogSheet } from "@/components/quick-log";
 
 export default function CalendarPage() {
-  const { data, dispatch } = useStore();
+  const { data, dispatch, track } = useStore();
   const profile = data.profile!;
   const now = today();
 
@@ -107,6 +107,7 @@ export default function CalendarPage() {
       existing: data.sessions,
     });
     dispatch({ type: "setSessions", sessions });
+    track("schedule_generated");
   }
 
   function moveSession(id: string, to: ISODate) {

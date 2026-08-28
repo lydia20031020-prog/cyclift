@@ -20,6 +20,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { data, ready, storageBlocked } = useStore();
   const pathname = usePathname();
 
+  // 后台有独立布局，也不能被普通用户的引导状态拦截。
+  if (pathname.startsWith("/admin")) return <>{children}</>;
+
   // hydrate 之前不渲染内容，否则会先闪一帧「未设置」再跳到主界面
   if (!ready) {
     return (

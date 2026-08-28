@@ -17,6 +17,11 @@ import {
   type ReactNode,
 } from "react";
 import { clearData, loadData, saveData } from "./storage";
+import {
+  clearAnalyticsIdentity,
+  trackAnalyticsEvent,
+  type AnalyticsEventType,
+} from "./analytics";
 import { EMPTY_DATA, type AppData } from "./types";
 import type {
   CardioLog,
@@ -46,6 +51,7 @@ export type Action =
   | { type: "addTemplate"; template: WorkoutTemplate }
   | { type: "removeTemplate"; id: string }
   | { type: "setTheme"; theme: AppData["theme"] }
+  | { type: "setAnalyticsEnabled"; enabled: boolean }
   | { type: "replaceAll"; data: AppData }
   | { type: "reset" };
 
@@ -128,6 +134,9 @@ function reducer(state: AppData, action: Action): AppData {
     case "setTheme":
       return { ...state, theme: action.theme };
 
+    case "setAnalyticsEnabled":
+      return { ...state, analyticsEnabled: action.enabled };
+
     case "reset":
       return { ...EMPTY_DATA };
 
@@ -144,6 +153,7 @@ interface StoreValue {
   /** localStorage 写入失败（隐私模式 / 配额满） */
   storageBlocked: boolean;
   wipe: () => void;
+  track: (eventType: AnalyticsEventType) => void;
 }
 
 /**
@@ -194,16 +204,41 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     rawDispatch({ type: "__storage", blocked: !saveData(data) });
   }, [data, ready]);
 
-  const dispatch = useCallback((a: Action) => rawDispatch(a), []);
+  const track = useCallback(
+    (eventType: AnalyticsEventType) => {
+      if (ready && data.analyticsEnabled) trackAnalyticsEvent(eventType);
+    },
+    [data.analyticsEnabled, ready],
+  );
+
+  const dispatch = useCallback(
+    (a: Action) => {
+      if (ready && data.analyticsEnabled) {
+        if (a.type === "setProfile" && !data.profile) {
+          trackAnalyticsEvent("onboarding_completed");
+        } else if (a.type === "addLog") {
+          trackAnalyticsEvent("workout_logged");
+        } else if (a.type === "setReadiness") {
+          trackAnalyticsEvent("readiness_saved");
+        }
+      }
+      if (a.type === "setAnalyticsEnabled" && !a.enabled) {
+        clearAnalyticsIdentity();
+      }
+      rawDispatch(a);
+    },
+    [data.analyticsEnabled, data.profile, ready],
+  );
 
   const wipe = useCallback(() => {
     clearData();
+    clearAnalyticsIdentity();
     rawDispatch({ type: "reset" });
   }, []);
 
   const value = useMemo(
-    () => ({ data, dispatch, ready, storageBlocked, wipe }),
-    [data, dispatch, ready, storageBlocked, wipe],
+    () => ({ data, dispatch, ready, storageBlocked, wipe, track }),
+    [data, dispatch, ready, storageBlocked, track, wipe],
   );
 
   return (

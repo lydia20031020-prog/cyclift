@@ -1,7 +1,7 @@
 /**
  * 本地存储层。
  *
- * 所有数据只写 localStorage，不发任何网络请求。
+ * 健康与训练数据只写 localStorage；匿名使用统计由独立模块处理。
  * 读写都包在 try/catch 里：隐私模式下 localStorage 可能直接抛异常，
  * 那种情况下应用应该降级成「本次会话可用、退出即丢」，而不是白屏。
  */
@@ -85,6 +85,8 @@ export function migrateData(data: Partial<AppData>): AppData {
     readiness: data.readiness ?? [],
     templates: data.templates ?? [],
     theme: data.theme ?? "system",
+    analyticsEnabled:
+      typeof data.analyticsEnabled === "boolean" ? data.analyticsEnabled : true,
   };
 }
 

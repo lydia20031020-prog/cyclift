@@ -32,7 +32,7 @@ import {
 } from "@/lib/types";
 
 export default function SettingsPage() {
-  const { data, dispatch, wipe } = useStore();
+  const { data, dispatch, wipe, track } = useStore();
   const profile = data.profile!;
 
   const [periodOpen, setPeriodOpen] = useState(false);
@@ -55,6 +55,7 @@ export default function SettingsPage() {
     try {
       const next = await importData(file);
       dispatch({ type: "replaceAll", data: next });
+      track("backup_imported");
       setImportMsg("导入成功，已覆盖当前数据。");
     } catch {
       setImportMsg("导入失败：文件不是有效的循力备份。");
@@ -87,7 +88,14 @@ export default function SettingsPage() {
 
         <PrivacyCard
           footprint={footprint}
-          onExport={() => exportData(data)}
+          analyticsEnabled={data.analyticsEnabled}
+          onAnalyticsChange={(enabled) =>
+            dispatch({ type: "setAnalyticsEnabled", enabled })
+          }
+          onExport={() => {
+            exportData(data);
+            track("backup_exported");
+          }}
           onPickFile={() => fileRef.current?.click()}
           importMsg={importMsg}
           onWipe={() => setWipeOpen(true)}
@@ -570,12 +578,16 @@ function AppearanceCard() {
 
 function PrivacyCard({
   footprint,
+  analyticsEnabled,
+  onAnalyticsChange,
   onExport,
   onPickFile,
   importMsg,
   onWipe,
 }: {
   footprint: string;
+  analyticsEnabled: boolean;
+  onAnalyticsChange: (enabled: boolean) => void;
   onExport: () => void;
   onPickFile: () => void;
   importMsg: string | null;
@@ -587,10 +599,42 @@ function PrivacyCard({
       <div className="space-y-4 px-4 pb-4">
         <ul className="space-y-1.5 text-[13px] leading-relaxed text-fg-muted">
           <li>· 生理周期和训练数据全部保存在这台设备的浏览器里</li>
-          <li>· 循力没有账号系统，也不会把任何数据上传到服务器</li>
-          <li>· 没有第三方统计、广告或追踪代码</li>
+          <li>· 仅发送页面访问和功能操作等第一方匿名使用事件</li>
+          <li>· 匿名统计不含 IP、昵称、周期日期、训练内容、备注或状态评分</li>
+          <li>· 没有第三方统计、广告或跨站追踪代码</li>
           <li>· 清除浏览器数据、卸载 App 会一并删除记录，建议定期导出备份</li>
         </ul>
+
+        <Divider />
+
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="text-[13px] font-medium text-fg">匿名使用统计</div>
+            <p className="mt-0.5 text-[11.5px] leading-relaxed text-fg-subtle">
+              关闭后不再发送事件，并删除此设备的匿名标识。
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={analyticsEnabled}
+            aria-label="匿名使用统计"
+            onClick={() => onAnalyticsChange(!analyticsEnabled)}
+            className={cn(
+              "relative h-7 w-12 shrink-0 rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+              analyticsEnabled
+                ? "border-cardio bg-cardio"
+                : "border-line-strong bg-surface-2",
+            )}
+          >
+            <span
+              className={cn(
+                "absolute top-[3px] size-5 rounded-full bg-white shadow-sm transition-transform",
+                analyticsEnabled ? "translate-x-[23px]" : "translate-x-[3px]",
+              )}
+            />
+          </button>
+        </div>
 
         <Divider />
 

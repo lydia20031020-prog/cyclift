@@ -1,7 +1,7 @@
 /**
  * 循力 CycLift — 领域模型
  *
- * 所有数据都留在用户设备上（localStorage），不上传任何服务器。
+ * 健康与训练内容留在用户设备上（localStorage），不上传服务器。
  * 日期一律用本地时区的 'YYYY-MM-DD' 字符串，避免 UTC 偏移导致「差一天」。
  */
 
@@ -295,6 +295,8 @@ export interface AppData {
   /** 力量训练模板：模板名 -> 动作骨架 */
   templates: WorkoutTemplate[];
   theme: "light" | "dark" | "system";
+  /** 是否发送不含健康与训练内容的第一方匿名使用统计。 */
+  analyticsEnabled: boolean;
 }
 
 export interface WorkoutTemplate {
@@ -305,7 +307,7 @@ export interface WorkoutTemplate {
   createdAt: string;
 }
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const EMPTY_DATA: AppData = {
   version: SCHEMA_VERSION,
@@ -316,4 +318,5 @@ export const EMPTY_DATA: AppData = {
   readiness: [],
   templates: [],
   theme: "system",
+  analyticsEnabled: true,
 };

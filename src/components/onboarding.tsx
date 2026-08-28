@@ -232,11 +232,12 @@ function StepWelcome({ d, patch }: StepProps) {
       </div>
 
       <Card className="border-brand-line bg-brand-soft/50 p-4">
-        <h2 className="text-[13px] font-semibold text-brand">你的数据只在这台设备上</h2>
+        <h2 className="text-[13px] font-semibold text-brand">健康与训练内容只在这台设备上</h2>
         <ul className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-fg-muted">
-          <li>· 生理周期属于敏感信息，循力不会上传到任何服务器</li>
-          <li>· 全部记录保存在浏览器本地存储中，没有账号、没有云同步</li>
-          <li>· 你随时可以在设置里导出备份，或一键彻底删除所有数据</li>
+          <li>· 生理周期、身体状态和训练内容不会上传到服务器</li>
+          <li>· 循力没有账号和云同步，只记录第一方匿名使用事件</li>
+          <li>· 匿名统计不含 IP、昵称、周期日期、训练内容或评分，可在设置中关闭</li>
+          <li>· 你随时可以在设置里导出备份，或一键删除本机全部内容</li>
           <li>· 清除浏览器数据会一并删除记录，建议定期导出备份</li>
         </ul>
       </Card>
